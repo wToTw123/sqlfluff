@@ -128,16 +128,17 @@ postgres_dialect.insert_lexer_matchers(
         # <->>>  strict_word_similarity distance (reverse)
         RegexLexer(
             "pg_trgm_operator",
-            r"<<<->|<->>>|<->>|<<->(?!>)|<<%|%>>|<%|%>",
+            r"<<<->|<->>>|<->>|<<->(?!>)|<<%|%>>|<%(?!>)|%>",
             SymbolSegment,
         ),
         # L2 nearest neighbor (<->),
         # inner product (<#>),
         # cosine distance (<=>),
-        # and L1 distance (<+>)
+        # L1 distance (<+>), Hamming distance (<~>),
+        # and Jaccard distance (<%>)
         RegexLexer(
             "pgvector_operator",
-            r"<->|<#>|<=>|<\+>",
+            r"<->|<#>|<=>|<\+>|<~>|<%>",
             SymbolSegment,
         ),
         # r"|".join(
