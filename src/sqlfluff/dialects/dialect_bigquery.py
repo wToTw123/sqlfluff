@@ -142,6 +142,10 @@ bigquery_dialect.patch_lexer_matchers(
 )
 
 bigquery_dialect.add(
+    SearchIndexColumnGrammar=Sequence(
+        Ref("IndexColumnDefinitionSegment"),
+        Ref("OptionsSegment", optional=True),
+    ),
     # resource_type resource_name in GRANT/REVOKE, e.g. `SCHEMA myProject.myDataset`.
     # TableReferenceSegment (not ObjectReferenceSegment) so that dashed project IDs
     # like my-project.mydataset.mytable are accepted, as they are elsewhere.
@@ -3585,10 +3589,18 @@ class CreateSearchIndexStatementSegment(BaseSegment):
         Ref("TableReferenceSegment"),
         Bracketed(
             OneOf(
-                Sequence("ALL", "COLUMNS"),
-                Delimited(
-                    Ref("IndexColumnDefinitionSegment"),
+                Sequence(
+                    "ALL",
+                    "COLUMNS",
+                    Sequence(
+                        "WITH",
+                        "COLUMN",
+                        "OPTIONS",
+                        Bracketed(Delimited(Ref("SearchIndexColumnGrammar"))),
+                        optional=True,
+                    ),
                 ),
+                Delimited(Ref("SearchIndexColumnGrammar")),
             )
         ),
         Ref("OptionsSegment", optional=True),

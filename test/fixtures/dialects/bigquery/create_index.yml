@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 966bba35384f04776e0d8d472c460fdb0fd8fe0043d3a79e78b0314efc98a066
+_hash: 23321639b3774f2142b00d3110d685d13c15e3fc4fc174121d5d8e34e32fb26b
 file:
 - statement:
     create_search_index_statement:
@@ -136,4 +136,81 @@ file:
             raw_comparison_operator: '='
         - quoted_literal: "'COSINE'"
         - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_search_index_statement:
+    - keyword: CREATE
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: docs_idx
+    - keyword: 'ON'
+    - table_reference:
+      - naked_identifier: ds
+      - dot: .
+      - naked_identifier: docs
+    - bracketed:
+      - start_bracket: (
+      - index_column_definition:
+          naked_identifier: title
+      - options_segment:
+          keyword: OPTIONS
+          bracketed:
+            start_bracket: (
+            parameter: index_granularity
+            comparison_operator:
+              raw_comparison_operator: '='
+            quoted_literal: "'COLUMN'"
+            end_bracket: )
+      - comma: ','
+      - index_column_definition:
+          naked_identifier: body
+      - end_bracket: )
+- statement_terminator: ;
+- statement:
+    create_search_index_statement:
+    - keyword: CREATE
+    - keyword: SEARCH
+    - keyword: INDEX
+    - index_reference:
+        naked_identifier: all_docs_idx
+    - keyword: 'ON'
+    - table_reference:
+      - naked_identifier: ds
+      - dot: .
+      - naked_identifier: pages
+    - bracketed:
+      - start_bracket: (
+      - keyword: ALL
+      - keyword: COLUMNS
+      - keyword: WITH
+      - keyword: COLUMN
+      - keyword: OPTIONS
+      - bracketed:
+        - start_bracket: (
+        - index_column_definition:
+            naked_identifier: title
+        - options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: index_granularity
+              comparison_operator:
+                raw_comparison_operator: '='
+              quoted_literal: "'COLUMN'"
+              end_bracket: )
+        - comma: ','
+        - index_column_definition:
+            naked_identifier: body
+        - options_segment:
+            keyword: OPTIONS
+            bracketed:
+              start_bracket: (
+              parameter: index_granularity
+              comparison_operator:
+                raw_comparison_operator: '='
+              quoted_literal: "'GLOBAL'"
+              end_bracket: )
+        - end_bracket: )
+      - end_bracket: )
 - statement_terminator: ;
